@@ -1,0 +1,20 @@
+# Maven - all modules
+**/target/
+**/*.jar
+**/*.war
+**/*.class
+
+# IDE - but keep .idea/.gitignore
+.idea/compiler.xml
+.idea/encodings.xml
+.idea/jarRepositories.xml
+.idea/misc.xml
+.idea/workspace.xml
+
+# Logs
+**/*.log
+**/logs/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # This is a server ? it must NOT register with itself
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    # Don't wait for other peers on startup (standalone mode)
+    wait-time-in-ms-when-sync-empty: 0
+    # Disable self-preservation in dev ? prevents stale registrations
+    enable-self-preservation: false
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
